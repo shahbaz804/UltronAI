@@ -4,7 +4,7 @@ export default async function handler(req, res) {
     return res.status(405).end();
   }
 
-  const key = process.env.OPENAI_API_KEY;
+  const key = process.env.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;
 
   if (!key) {
     return res.status(500).json({
