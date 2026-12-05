@@ -4,7 +4,7 @@ Mobile-friendly AI chat with a red-and-black interface, ElevenLabs text-to-speec
 
 ## 1. Requirements
 - Node.js 20 or newer recommended
-- An OpenAI API key
+- A Google Gemini API key from Google AI Studio
 - Optional ElevenLabs API key and voice ID
 - For Android APK builds: Android Studio, Android SDK, and a Java version supported by the installed Android Gradle Plugin
 
@@ -18,10 +18,11 @@ npm run dev
 Vite does not execute Vercel serverless functions locally by itself. To test `/api/chat` and `/api/tts` locally, use the Vercel CLI (`npx vercel dev`) after setting environment variables.
 
 ## 3. Deploy to Vercel
-1. Import this project into Vercel.
-2. In Project Settings → Environment Variables, add `OPENAI_API_KEY`.
-3. For ElevenLabs voice, also add `ELEVENLABS_API_KEY` and optionally `ELEVENLABS_VOICE_ID`.
-4. Deploy/redeploy. Keep keys only in Vercel environment settings, never in frontend code or Git.
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. Import this project into Vercel.
+3. In Project Settings → Environment Variables, add `GEMINI_API_KEY` with your secret key. Optionally set `GEMINI_MODEL` to a model enabled for your account (default: `gemini-2.5-flash`).
+4. For ElevenLabs voice, also add `ELEVENLABS_API_KEY` and optionally `ELEVENLABS_VOICE_ID`.
+5. Deploy/redeploy. Keep keys only in Vercel environment settings, never in frontend code or Git.
 
 The configured default voice ID is `FZkK3TvQ0pjyDmT8fzIW`; replace it with a voice ID available in your own ElevenLabs account if needed. Browser speech synthesis is used as a fallback if ElevenLabs is not configured or fails.
 
@@ -45,4 +46,4 @@ The source archive provided for updating contained strings that looked like hard
 
 ## Notes
 - No build can guarantee “all errors fixed” on every machine. Run the build and deploy steps above and review any environment-specific errors.
-- Vercel-hosted API routes require a deployed Vercel environment (or `vercel dev`) and valid environment variables.
+- Vercel-hosted API routes require a deployed Vercel environment (or `vercel dev`) and valid environment variables. This version uses Google Gemini API for chat, not OpenAI. Gemini free-tier access has model-specific limits and may change; check the official [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing).
