@@ -1,5 +1,6 @@
 {
   "appId": "com.brokenboss.ultron",
   "appName": "ULTRON AI",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
 }
