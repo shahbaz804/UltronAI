@@ -4,7 +4,7 @@ export default async function handler(req, res) {
     return res.status(405).end();
   }
 
-  const key = process.env.ELEVENLABS_API_KEY;
+  const key = process.env.sk_665a35dbc35484bb341e71c309ee28d1d11d7d94cf8bdec8;
 
   if (!key) {
     return res.status(500).json({
